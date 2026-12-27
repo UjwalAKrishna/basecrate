@@ -55,7 +55,7 @@ Results go to stdout, progress and errors to stderr.
   redirects are not followed.
 
 ### Requests
-- At most 5 requests per second. After a 429, wait 30 seconds (or `Retry-After` if longer) and retry, up to 5 times.
+- At most 4 requests per second (the documented limit is 5 per base). After a 429, wait 30 seconds (or `Retry-After` if longer) and retry, up to 5 times.
 - 500, 502, 503, 504, timeouts and dropped connections are retried with back-off, up to 5 times.
 - Records are listed 100 per page, keyed by field ID. If the listing cursor expires, the table is listed again from the start.
 - Attachment files are downloaded after a table is listed. A link that is old or refused is renewed by reading its record again.
