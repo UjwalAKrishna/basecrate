@@ -139,6 +139,9 @@ def pull(
     database, partial = directory / DATABASE, directory / PARTIAL
     with _locked(directory):
         partial.unlink(missing_ok=True)
+        if not database.exists() and (directory / PREVIOUS).exists():
+            # The last pull was killed between the two renames below.
+            os.replace(directory / PREVIOUS, database)
         try:
             if database.exists():
                 store.copy_database(database, partial)

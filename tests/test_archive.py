@@ -224,6 +224,13 @@ def test_a_failed_pull_leaves_the_archive_alone(
     assert query(home, "SELECT count(*) FROM _files") == [(5,)]
 
 
+def test_a_swap_that_was_cut_short_is_repaired(client: Client, pulled: PullResult, home: Path) -> None:
+    (home / "archive.db").rename(home / "previous.db")
+    again = pull(client, STUDIO, home)
+    assert counts(again)["Tasks"] == (240, 0, 0, 0)
+    assert query(home, "SELECT count(*) FROM _runs") == [(2,)]
+
+
 def test_two_pulls_cannot_share_an_archive(client: Client, home: Path) -> None:
     home.mkdir()
     with archive._locked(home), pytest.raises(BasecrateError, match="Another pull"):
