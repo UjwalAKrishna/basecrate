@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>basecrate: archive whole Airtable bases offline</title>
+  <meta name="description" content="Archive whole Airtable bases to SQLite, attachment files and a page you can open offline. Unofficial, not affiliated with Airtable.">
+  <link rel="canonical" href="https://basecrate.pages.dev/">
+  <meta name="theme-color" content="#0b0807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf6f4" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="basecrate">
+  <meta property="og:title" content="basecrate: archive whole Airtable bases offline">
+  <meta property="og:description" content="Archive whole Airtable bases to SQLite, attachment files and a page you can open offline. Unofficial, not affiliated with Airtable.">
+  <meta property="og:url" content="https://basecrate.pages.dev/">
+  <meta property="og:image" content="https://basecrate.pages.dev/og-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Terminal output of basecrate diff showing changed fields in a project">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="basecrate: archive whole Airtable bases offline">
+  <meta name="twitter:description" content="Archive whole Airtable bases to SQLite, attachment files and a page you can open offline. Unofficial, not affiliated with Airtable.">
+  <meta name="twitter:image" content="https://basecrate.pages.dev/og-preview.png">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="terminal-player.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true"><div class="grid-field"></div><div class="glow glow-a"></div><div class="glow glow-b"></div></div>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./"><img src="logo.svg?v=1" alt="basecrate" width="200" height="32"></a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="wide-only"><a href="#crate">How it packs</a></li>
+          <li class="wide-only"><a href="#features">Features</a></li>
+          <li class="wide-only"><a href="#commands">Commands</a></li>
+          <li><a href="#install">Install</a></li>
+          <li class="wide-only"><a href="#faq">FAQ</a></li>
+          <li><a class="nav-gh" href="https://github.com/UjwalAKrishna/basecrate">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Unofficial, for Airtable bases</p>
+        <h1 id="hero-title">Your whole base, <span class="grad">in a folder you own.</span></h1>
+        <p class="lead">basecrate saves the schema, every record, the links between them and the attachment files. You get a SQLite database and a page that opens offline.</p>
+        <div class="pill">
+          <div class="snippet">
+            <pre tabindex="0"><code id="hero-install">uvx basecrate pull --all</code></pre>
+            <button type="button" class="copy" data-copy="hero-install" aria-label="Copy install command" hidden>Copy</button>
+          </div>
+        </div>
+        <p class="actions">
+          <a class="button primary" href="#install">Install basecrate</a>
+          <a class="button" href="#demo">Watch the demo</a>
+        </p>
+        <p class="note">Python 3.10 or newer. MIT licence. Tested against a local fake of the documented API, <a href="#status">not yet against the live service</a>.</p>
+      </div>
+      <div class="hero-visual">
+        <div id="terminal">
+          <noscript>The terminal replay needs JavaScript. The <a href="#demo">demo video</a> shows the same session.</noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap problem" aria-labelledby="problem-title" data-reveal>
+      <h2 id="problem-title">A CSV per view is not a copy of your base</h2>
+      <p>A CSV export covers one view of one table, and attachments become links that stop working after about two hours. basecrate reads every table in one run and keeps the files themselves.</p>
+    </section>
+
+    <section id="crate" class="wrap" aria-labelledby="crate-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">How it packs</p>
+        <h2 id="crate-title">Everything once, <span class="grad">then only what changed</span></h2>
+      </div>
+      <div class="packer card" data-packer>
+        <div class="crate">
+          <div class="lid" aria-hidden="true"></div>
+          <ul class="cargo" aria-label="Contents of the sample archive">
+            <li class="c1"><b>Clients</b> 4 records</li>
+            <li class="c2"><b>Projects</b> 5 records</li>
+            <li class="c3"><b>Tasks</b> 240 records</li>
+            <li class="c4"><b>attachments</b> 4 files</li>
+            <li class="c5 late"><b>+ 3 records</b> new or changed</li>
+            <li class="c6 late"><b>+ 1 file</b> invoice-2031.txt</li>
+          </ul>
+        </div>
+        <ol class="captions">
+          <li class="cap-1">The first pull packs the whole sample base: three tables and four attachment files.</li>
+          <li class="cap-2">The next pull lists the records again, writes the three that differ and downloads the one new file.</li>
+          <li class="cap-3">The new database replaces the old one only when the whole base was read. A failed pull leaves the archive as it was.</li>
+        </ol>
+        <button type="button" class="packer-toggle" hidden>Pause animation</button>
+      </div>
+    </section>
+
+    <section id="features" class="wrap" aria-labelledby="features-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">An archive you can open without an account</h2>
+      </div>
+      <ul class="bento" data-reveal="stagger">
+        <li class="card span-4">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          <h3>Plain SQLite</h3>
+          <p>Every table of the base is a view with one column per field, and every link between records is a row you can join on.</p>
+          <pre class="mini" tabindex="0"><code>SELECT "Name", "Budget" FROM "Projects"
+WHERE "Status" = 'Active' ORDER BY "Budget" DESC;</code></pre>
+        </li>
+        <li class="card span-2">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/></svg>
+          <h3>The files, not the links</h3>
+          <p>Attachments are downloaded, checked for size and stored with a SHA-256. Expired links are renewed on the way.</p>
+        </li>
+        <li class="card span-2">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>
+          <h3>Incremental</h3>
+          <p>Later pulls write only the rows that differ and download only files that are not on disk.</p>
+        </li>
+        <li class="card span-2">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16M4 8h6M14 16h6M17 13v6"/></svg>
+          <h3>Diff</h3>
+          <p>See which fields, records and values changed between two archives, or since the last pull.</p>
+        </li>
+        <li class="card span-2">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+          <h3>Deleted is not lost</h3>
+          <p>Records removed from the base move to their own table in the archive. Their files stay.</p>
+        </li>
+        <li class="card span-3">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Careful with your token</h3>
+          <p>Read from <code>AIRTABLE_TOKEN</code> only, never printed or stored, and never sent to attachment hosts. Two read scopes are enough.</p>
+        </li>
+        <li class="card span-3">
+          <svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+          <h3>Nothing extra to install</h3>
+          <p>Python 3.10 or newer and its standard library. Results as text or <code>--json</code>, with exit codes for scheduled jobs.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="page-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The page</p>
+        <h2 id="page-title">Browse it from disk</h2>
+        <p>Each archive has an <code>index.html</code> with tables, search, sorting and linked records. It loads nothing from the network.</p>
+      </div>
+      <div class="screen" data-reveal>
+        <img src="page.png?v=1" width="1200" height="640" loading="lazy" alt="The browsable page of the sample archive, showing the Harbour signage project with its client, status, budget and image">
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="how-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps</h2>
+      </div>
+      <ol class="steps" data-reveal="stagger">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Make a token</h3>
+          <p>Create a personal access token with two read scopes and the bases you want to keep.</p>
+          <pre class="mini" tabindex="0"><code>data.records:read
+schema.bases:read</code></pre>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Pull</h3>
+          <p>Put the token in the environment and archive one base, several, or all of them.</p>
+          <pre class="mini" tabindex="0"><code>export AIRTABLE_TOKEN=pat...
+basecrate pull --all</code></pre>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Open</h3>
+          <p>Open the page, query the database, or run the same command later to update it.</p>
+          <pre class="mini" tabindex="0"><code>backup/appXXXX/index.html
+backup/appXXXX/archive.db</code></pre>
+        </li>
+      </ol>
+    </section>
+
+    <section id="commands" class="wrap" aria-labelledby="commands-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Commands</p>
+        <h2 id="commands-title">Real commands, real output</h2>
+        <p>Run against the sample API in the repository.</p>
+      </div>
+      <div class="examples" data-reveal="stagger">
+        <figure class="card example">
+          <figcaption><code>basecrate pull --all</code>, the second time</figcaption>
+          <pre tabindex="0"><code>Studio projects (appStudio00000001)
+  TABLE     RECORDS  ADDED  CHANGED  REMOVED
+  Clients         4      0        1        0
+  Projects        5      0        1        0
+  Tasks         240      1        0        1
+  1 file downloaded (1.3 kB), 6 API calls, 1.6 s
+  Open backup/appStudio00000001/index.html</code></pre>
+        </figure>
+        <figure class="card example">
+          <figcaption><code>basecrate diff backup/appStudio00000001</code> (from the schema on)</figcaption>
+          <pre tabindex="0"><code>Schema
+<span class="add">  + Clients.City (singleLineText)</span>
+
+Projects
+<span class="chg">  ! Harbour signage  recProject0000000</span>
+      Status: Active -&gt; Done
+      Budget: 18500 -&gt; 21000
+      Files: harbour.png, brief.txt -&gt; harbour.png, brief.txt, invoice-2031.txt
+
+Tasks
+<span class="add">  + Send invoice  recTask9000000001</span>
+<span class="del">  - Delivery 40  recTask0000000239</span>
+
+1 schema change; records: 1 added, 1 removed, 1 changed</code></pre>
+        </figure>
+      </div>
+      <div class="table-scroll card" tabindex="0" role="region" aria-label="Command reference" data-reveal>
+        <table>
+          <thead>
+            <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>bases [--json]</code></td><td>List the bases the token can read.</td></tr>
+            <tr><td><code>pull BASE... [-o DIR] [--no-attachments] [--json]</code></td><td>Archive bases into <code>DIR/&lt;base id&gt;/</code>. The default is <code>backup</code>.</td></tr>
+            <tr><td><code>pull --all</code></td><td>Archive every base the token can read.</td></tr>
+            <tr><td><code>diff ARCHIVE [NEWER] [--json]</code></td><td>Compare two archives. With one, compare it before and after its last pull.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Exit codes: <code>0</code> success or no differences; <code>1</code> differences found, or something is missing from the archive; <code>2</code> usage or runtime error.</p>
+    </section>
+
+    <section id="install" class="wrap" aria-labelledby="install-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Install</p>
+        <h2 id="install-title">Pick how you run it</h2>
+      </div>
+      <div class="tabs card" data-tabs="Install method" data-reveal>
+        <div class="panel" id="p-uvx" data-label="uvx">
+          <h3>uvx</h3>
+          <p>Nothing to install.</p>
+          <div class="snippet">
+            <pre tabindex="0"><code id="s-uvx">export AIRTABLE_TOKEN=pat...
+uvx basecrate pull --all</code></pre>
+            <button type="button" class="copy" data-copy="s-uvx" aria-label="Copy uvx commands" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="panel" id="p-pip" data-label="pip">
+          <h3>pip</h3>
+          <p>Installs the <code>basecrate</code> command from PyPI.</p>
+          <div class="snippet">
+            <pre tabindex="0"><code id="s-pip">pip install basecrate
+export AIRTABLE_TOKEN=pat...
+basecrate pull --all</code></pre>
+            <button type="button" class="copy" data-copy="s-pip" aria-label="Copy pip commands" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="panel" id="p-pipx" data-label="pipx">
+          <h3>pipx</h3>
+          <p>Installs the command in its own environment.</p>
+          <div class="snippet">
+            <pre tabindex="0"><code id="s-pipx">pipx install basecrate
+export AIRTABLE_TOKEN=pat...
+basecrate pull --all</code></pre>
+            <button type="button" class="copy" data-copy="s-pipx" aria-label="Copy pipx commands" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="panel" id="p-win" data-label="PowerShell">
+          <h3>PowerShell</h3>
+          <p>The same tool, with the token set the PowerShell way.</p>
+          <div class="snippet">
+            <pre tabindex="0"><code id="s-win">$env:AIRTABLE_TOKEN = "pat..."
+uvx basecrate pull --all</code></pre>
+            <button type="button" class="copy" data-copy="s-win" aria-label="Copy PowerShell commands" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="panel" id="p-try" data-label="Without an account">
+          <h3>Without an account</h3>
+          <p>The repository has a sample API that runs on your machine. Use a second terminal for the last two lines.</p>
+          <div class="snippet">
+            <pre tabindex="0"><code id="s-try">git clone https://github.com/UjwalAKrishna/basecrate
+cd basecrate
+python examples/fake_api.py
+
+export AIRTABLE_TOKEN=demo
+uvx basecrate pull --all --api-url http://127.0.0.1:19040</code></pre>
+            <button type="button" class="copy" data-copy="s-try" aria-label="Copy Without an account commands" hidden>Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="wrap" aria-labelledby="demo-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Demo</p>
+        <h2 id="demo-title">Watch a full session</h2>
+        <p>A base archived, updated after some edits, then compared. Recorded against the sample API. No sound.</p>
+      </div>
+      <div class="screen" data-reveal>
+        <video controls muted playsinline preload="metadata" poster="poster.jpg?v=1" width="1920" height="1080" aria-label="basecrate demo: archiving a sample base, updating the archive and showing the differences. No sound.">
+          <source src="demo.mp4?v=1" type="video/mp4">
+          <a href="demo.mp4?v=1">Download the demo video</a>
+        </video>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap narrow" aria-labelledby="faq-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">What it is, and is not</h2>
+      </div>
+      <div class="faq" data-reveal="stagger">
+        <details id="status" open>
+          <summary>Has it been run against the live service?</summary>
+          <p>No. The client was written from the public REST API documentation, read on 28 December 2026, and is tested only against a local fake of those endpoints. The real service may differ in ways the documentation does not mention. Check your first archive before you rely on it.</p>
+        </details>
+        <details>
+          <summary>Is this an Airtable product?</summary>
+          <p>No. basecrate is an independent, unofficial tool. It is not affiliated with, endorsed by or sponsored by Airtable, which is a trademark of its owner.</p>
+        </details>
+        <details>
+          <summary>Can it restore a base?</summary>
+          <p>No. It only reads. The archive is for keeping, searching and querying your data.</p>
+        </details>
+        <details>
+          <summary>What is not archived?</summary>
+          <p>Revision history, comments, automations, interfaces, extensions, and the filters and sorts of views.</p>
+        </details>
+        <details>
+          <summary>How many API calls does it use?</summary>
+          <p>About one per 100 records, plus one per table and two per run. Plans can have a monthly limit. Requests stay under the documented rate, and after a rate limit response basecrate waits 30 seconds and tries again.</p>
+        </details>
+        <details>
+          <summary>Is the archive encrypted?</summary>
+          <p>No. It is a full, plain copy of your data. Store it as carefully as the base itself.</p>
+        </details>
+        <details>
+          <summary>Does it keep more than one version?</summary>
+          <p>It keeps the current state and the one before the last pull. To keep more, copy <code>archive.db</code> with a date. <code>diff</code> also accepts database files.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap cta" aria-labelledby="cta-title" data-reveal>
+      <div class="card cta-card">
+        <h2 id="cta-title">Keep a copy <span class="grad">that opens without a login</span></h2>
+        <p>Run it once today, then again whenever the base has changed.</p>
+        <p class="actions">
+          <a class="button primary" href="#install">Install basecrate</a>
+          <a class="button" href="https://github.com/UjwalAKrishna/basecrate">View on GitHub</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>basecrate is released under the <a href="https://github.com/UjwalAKrishna/basecrate/blob/main/LICENSE">MIT licence</a>. Unofficial, not affiliated with Airtable.</p>
+    <ul>
+      <li><a href="https://github.com/UjwalAKrishna/basecrate">GitHub</a></li>
+      <li><a href="https://pypi.org/project/basecrate/">PyPI</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/basecrate#readme">Documentation</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/basecrate/issues">Issues</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/basecrate/releases">Releases</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/basecrate/blob/main/SECURITY.md">Security</a></li>
+    </ul>
+  </footer>
+  <p id="copy-status" class="offscreen" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 64" width="400" height="64" role="img" aria-label="basecrate">
+  <title>basecrate</title>
+  <!-- One mid-tone coral, so the mark reads on both dark and light backgrounds. -->
+  <g fill="none" stroke="#d9573c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A crate with slats and a brace -->
+    <path d="M9 10H57V54H9zM9 24H57M9 40H57"/>
+    <path d="M20 40L32 24"/>
+    <!-- b a s e c r a t e -->
+    <path d="M88 12V50"/><circle cx="100.5" cy="37.5" r="12.5"/>
+    <circle cx="138.5" cy="37.5" r="12.5"/><path d="M151 25V50"/>
+    <path d="M184 29a9 5.6 0 0 0-8-4h-1a6.2 6.2 0 0 0 0 12.5h2a6.2 6.2 0 0 1 0 12.5h-2a9 5.6 0 0 1-8-4"/>
+    <path d="M198 37.5H223A12.5 12.5 0 1 0 219.5 46"/>
+    <path d="M259.3 28.7a12.5 12.5 0 1 0 0 17.6"/>
+    <path d="M276 25V50M276 37a12 12 0 0 1 12-12h1"/>
+    <circle cx="311" cy="37.5" r="12.5"/><path d="M323.5 25V50"/>
+    <path d="M343 15V42a8 8 0 0 0 8 8h1M335 25H352"/>
+    <path d="M365 37.5H390A12.5 12.5 0 1 0 386.5 46"/>
+  </g>
+</svg>
