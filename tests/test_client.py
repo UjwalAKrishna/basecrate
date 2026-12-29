@@ -113,7 +113,9 @@ def test_an_unreachable_api_is_reported(waits: list[float]) -> None:
     client = Client(TOKEN, "http://127.0.0.1:19059", sleep=waits.append)  # nothing listens here
     with pytest.raises(ApiError, match="Cannot reach the API"):
         client.bases()
-    assert len([w for w in waits if w >= 1]) == 5
+    # The waits between tries double. Pacing waits lie in between and depend on how fast the machine is.
+    backoff = [1.0, 2.0, 4.0, 8.0, 16.0]
+    assert [w for w in waits if w in backoff] == backoff
 
 
 def test_api_redirects_are_not_followed(api: FakeApi, client: Client) -> None:
