@@ -1,0 +1,62 @@
+{
+  "product": "basecrate",
+  "tagline": "Whole Airtable bases, archived to SQLite and files. Unofficial.",
+  "install": "uvx basecrate pull --all",
+  "url": "https://basecrate.pages.dev",
+  "accent": "#ff8a70",
+  "timing": {
+    "titleMs": 3000,
+    "closingMs": 4500
+  },
+  "og": {
+    "command": "basecrate diff backup/appStudio00000001",
+    "text": "Projects\n  \u001b[33m! Harbour signage  recProject0000000\u001b[0m\n      Status: Active -> Done\n      Budget: 18500 -> 21000\n      Files: harbour.png, brief.txt -> harbour.png, brief.txt, invoice-2031.txt\n\nTasks\n  \u001b[32m+ Send invoice  recTask9000000001\u001b[0m\n  \u001b[31m- Delivery 40  recTask0000000239\u001b[0m\n"
+  },
+  "scenes": [
+    {
+      "title": "Archive",
+      "caption": "Schema, records, links and attachment files. This session uses the sample API in the repository.",
+      "hold": 8000,
+      "steps": [
+        {
+          "type": "command",
+          "text": "basecrate pull --all --api-url http://127.0.0.1:19040"
+        },
+        {
+          "type": "output",
+          "text": "Reading the schema of Studio projects\nReading Clients\nReading Projects\nDownloading 4 files from Projects\nReading Tasks\nWriting index.html\n\u001b[1mStudio projects (appStudio00000001)\u001b[0m\n  \u001b[2mTABLE     RECORDS  ADDED  CHANGED  REMOVED\u001b[0m\n  Clients         4      4        0        0\n  Projects        5      5        0        0\n  Tasks         240    240        0        0\n  4 files downloaded (25.0 kB), 6 API calls, 1.5 s\n  Open \u001b[36mbackup/appStudio00000001/index.html\u001b[0m\n"
+        }
+      ]
+    },
+    {
+      "title": "Update",
+      "caption": "After some edits in the base, the next pull writes only what changed and fetches one new file.",
+      "hold": 7000,
+      "steps": [
+        {
+          "type": "command",
+          "text": "basecrate pull --all --api-url http://127.0.0.1:19040"
+        },
+        {
+          "type": "output",
+          "text": "Reading the schema of Studio projects\nReading Clients\nReading Projects\nDownloading 1 file from Projects\nReading Tasks\nWriting index.html\n\u001b[1mStudio projects (appStudio00000001)\u001b[0m\n  \u001b[2mTABLE     RECORDS  ADDED  CHANGED  REMOVED\u001b[0m\n  Clients         4      0        1        0\n  Projects        5      0        1        0\n  Tasks         240      1        0        1\n  1 file downloaded (1.3 kB), 6 API calls, 1.6 s\n  Open \u001b[36mbackup/appStudio00000001/index.html\u001b[0m\n"
+        }
+      ]
+    },
+    {
+      "title": "Diff",
+      "caption": "See what the last pull changed: fields, records and values.",
+      "hold": 11000,
+      "steps": [
+        {
+          "type": "command",
+          "text": "basecrate diff backup/appStudio00000001"
+        },
+        {
+          "type": "output",
+          "text": "\u001b[1mStudio projects (appStudio00000001)\u001b[0m\n2026-12-27T20:40:05Z -> 2026-12-27T20:40:07Z\n\nSchema\n  \u001b[32m+ Clients.City (singleLineText)\u001b[0m\n\nProjects\n  \u001b[33m! Harbour signage  recProject0000000\u001b[0m\n      Status: Active -> Done\n      Budget: 18500 -> 21000\n      Files: harbour.png, brief.txt -> harbour.png, brief.txt, invoice-2031.txt\n\nTasks\n  \u001b[32m+ Send invoice  recTask9000000001\u001b[0m\n  \u001b[31m- Delivery 40  recTask0000000239\u001b[0m\n\n1 schema change; records: 1 added, 1 removed, 1 changed\n"
+        }
+      ]
+    }
+  ]
+}

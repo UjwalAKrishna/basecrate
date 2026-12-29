@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Base archive</title>
+  <link rel="stylesheet" href="browse/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="base">Base archive</h1>
+    <p id="pulled"></p>
+  </header>
+  <nav id="tables" aria-label="Tables"></nav>
+  <main>
+    <div class="bar">
+      <h2 id="table"></h2>
+      <label>Search <input id="search" type="search" autocomplete="off"></label>
+      <span id="count" role="status"></span>
+      <span class="pages">
+        <button id="back" type="button">Previous</button>
+        <span id="page"></span>
+        <button id="next" type="button">Next</button>
+      </span>
+    </div>
+    <div id="grid" tabindex="0"><noscript>This page needs JavaScript to show the records.</noscript></div>
+  </main>
+  <dialog id="record" aria-labelledby="record-title">
+    <div class="bar"><h2 id="record-title"></h2><button id="close" type="button">Close</button></div>
+    <p id="record-meta"></p>
+    <dl id="cells"></dl>
+  </dialog>
+  <script src="browse/app.js"></script>
+  <script src="browse/data/schema.js"></script>
+</body>
+</html>
